@@ -58,5 +58,22 @@ export BASE_URL=https://ваш-сервис.example.com
 pytest
 ```
 
-# Sprint_9
-# Sprint_9
+## Запуск в Docker (Selenoid)
+
+```bash
+BASE_URL=https://foodgram-frontend-1.prakticum-team.ru docker compose up --build
+```
+
+Поднимается Selenoid, тесты идут в контейнере, результаты Allure пишутся в `allure-results/`.
+
+## CI
+
+GitHub Actions (`.github/workflows/ci.yml`) на каждый push и pull request поднимает Selenoid, прогоняет тесты и сохраняет результаты Allure как артефакт.
+
+![CI](screenshots/ci.jpg)
+
+## Отчёт Allure
+
+```bash
+allure serve allure-results
+```
